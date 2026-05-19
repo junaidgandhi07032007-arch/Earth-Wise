@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarthWise - Our Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #2d4a2d;
+            background: #e8f5e8;
+        }
+        /* ═══ NAVBAR LAYOUT ═══ */
+        nav {
+            background: #2d4a2d;
+            padding: 16px 32px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .nav-logo {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: beige;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-links {
+            flex: 0 0 auto;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-auth {
+            flex: 1;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+        }
+        nav a {
+            color: #e8f5e8;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+        nav a:hover { background: #4a7c4a; }
+
+
+        .main-wrap {
+            width: 1100px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            padding-top: 90px;
+        }
+
+        .intro-banner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 56px 32px;
+            background: #c8e6c8;
+            border-radius: 15px;
+            margin-top: 16px;
+            margin-bottom: 40px;
+        }
+
+        .intro-banner h1 {
+            font-size: 48px;
+            color: #1a3c1a;
+            margin-bottom: 16px;
+        }
+
+        .intro-banner p {
+            font-size: 19px;
+            color: #3a5f3a;
+            width: 600px;
+            max-width: 100%;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 11px 28px;
+            background: #4a7c4a;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-family: Georgia, serif;
+        }
+
+        .action-btn:hover {
+            background: #3a663a;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #1a3c1a;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .separator {
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #4a7c4a;
+            margin: 8px auto 28px;
+            border-radius: 2px;
+        }
+
+        .item-grid {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .info-card {
+            flex: 1 1 600px;
+            max-width: 800px;
+            background: #f5fbf5;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid #d4edda;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: #4a7c4a;
+            transform: translateY(-8px) scale(1.02); 
+            box-shadow: 0 12px 24px rgba(26, 60, 26, 0.15); 
+        }
+
+        .info-card h3 {
+            font-size: 22px;
+            color: #1a3c1a;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #d4edda;
+            padding-bottom: 10px;
+        }
+
+        .info-card p {
+            font-size: 16px;
+            color: #3a5f3a;
+            margin-bottom: 15px;
+        }
+
+        .core-value {
+            background: #f0faf0;
+            border-left: 4px solid #4a7c4a;
+            padding: 20px 24px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 16px;
+        }
+
+        .core-value h3 {
+            font-size: 18px;
+            color: #1a3c1a;
+            margin-bottom: 6px;
+        }
+
+        .core-value p {
+            font-size: 15px;
+            color: #3a5f3a;
+        }
+
+        .footer-action {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        footer {
+            background: #2d4a2d;
+            color: #e8f5e8;
+            text-align: center;
+            padding: 28px;
+            margin-top: 48px;
+            font-size: 15px;
+        }
+
+        
+
+
+        /* ── Login / Auth Button ── */
+        #navLoginBtn {
+            border: 1.5px solid rgba(200,240,200,0.45);
+            border-radius: 25px;
+            padding: 6px 16px;
+            font-size: 14px;
+            transition: all 0.25s ease;
+        }
+        #navLoginBtn:hover {
+            background: #4a7c4a;
+            border-color: #7cba7c;
+        }
+
+        /* ── Stylish Profile Button ── */
+        .nav-profile-btn {
+            background: linear-gradient(135deg, #5a9c5a, #2d4a2d);
+            border: 1.5px solid #7cba7c;
+            border-radius: 25px !important;
+            padding: 7px 18px !important;
+            font-weight: bold;
+            color: #c8f5c8 !important;
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(45,74,45,0.45);
+            transition: all 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+        .nav-profile-btn:hover {
+            background: linear-gradient(135deg, #4a8c4a, #1a3c1a) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(45,74,45,0.55);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+    <a href="index.html" class="nav-logo">🌱 EarthWise</a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="actions.html">Daily Actions</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="ecoguide.html">Eco Guide</a></li>
+        <li><a href="premium.html">Premium</a></li>
+    </ul>
+    <ul class="nav-auth">
+        <li><a href="login.html" id="navLoginBtn">🔑 Login</a></li>
+    </ul>
+</nav>
+
+    <div class="main-wrap">
+
+        <section class="intro-banner">
+            <h1>🌱 Our Story</h1>
+            <p>Born from love for our planet, EarthWise began as a simple question: <em>What if every day felt like Earth Day?</em></p>
+        </section>
+
+        <div class="content-area">
+            <h2>Our Journey</h2>
+            <span class="separator"></span>
+            <div class="item-grid">
+                <div class="info-card">
+                    <h3>2026 — The Journey Begins</h3>
+                    <h5>Turning daily habits into a Global legacy.</h5>
+                    <p>EarthWise was born from a simple realization: the planet doesn’t need one person doing sustainability perfectly; it needs millions of us doing it imperfectly, every day. Founded by three students in India, EarthWise is more than just a website—it’s a digital ecosystem designed to turn climate anxiety into climate action.</p>
+                    <p>By bridging the gap between awareness and habit, we’ve created a space where every eco-friendly choice is tracked, celebrated, and rewarded. From verified tree-planting partnerships to a gamified rewards system, we are proving that saving the world isn't just necessary—it’s rewarding.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <h2>What We Believe</h2>
+            <span class="separator"></span>
+
+            <div class="core-value">
+                <h3>🌍 Small Actions Matter</h3>
+                <p>Skipping a plastic bag, carrying a reusable cup — these aren't tiny gestures. Multiply them across thousands of people and the impact becomes real, measurable change.</p>
+            </div>
+
+            <div class="core-value">
+                <h3>🏆 Habits Need Rewards</h3>
+                <p>We reward eco-friendly behaviour with points, vouchers, and community recognition. Building good habits is easier when there is something to celebrate.</p>
+            </div>
+
+            <div class="core-value">
+                <h3>🤝 Community Drives Change</h3>
+                <p>Leaderboards, city rankings, and shared milestones turn individual effort into a collective movement. When your city tops the chart, everyone wins.</p>
+            </div>
+
+            <div class="footer-action">
+                <a href="index.html" class="action-btn">← Back to Home</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>EarthWise &copy; 2026 | One Earth. One Chance. Infinite Love. 🌍</p>
+    </footer>
+
+<script src="about.js"></script>
+
+<script>
+
+  (function(){
+    var stored = localStorage.getItem('ew_user');
+    var btn = document.getElementById('navLoginBtn');
+    if (stored && btn) {
+      var user = JSON.parse(stored);
+      btn.href = 'profile.html';
+      btn.innerHTML = '&#x1F464; ' + (user.name ? user.name.split(' ')[0] : 'Profile');
+      btn.classList.add('nav-profile-btn');
+      btn.id = 'navProfileBtn';
+    }
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarthWise - Upload Proof</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Georgia, serif;
+            color: #2d4a2d;
+            background: #e8f5e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        /* ═══ NAVBAR LAYOUT ═══ */
+        nav {
+            background: #2d4a2d;
+            padding: 16px 32px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .nav-logo {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: beige;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-links {
+            flex: 0 0 auto;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-auth {
+            flex: 1;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+        }
+        nav a {
+            color: #e8f5e8;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+        nav a:hover { background: #4a7c4a; }
+        .proof-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        .proof-container h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #1a3c1a;
+            text-align: center;
+        }
+        .proof-container p {
+            margin-bottom: 20px;
+            text-align: center;
+            color: #555;
+            font-size: 15px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .form-group input[type="file"] {
+            padding: 10px;
+            border: 1px dashed #4a7c4a;
+            border-radius: 8px;
+            background: #fcfcfc;
+        }
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+        .submit-btn {
+            background: #4a7c4a;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover { background: #3a663a; }
+        .cancel-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .cancel-btn:hover { color: #555; }
+
+        
+
+
+        /* ── Login / Auth Button ── */
+        #navLoginBtn {
+            border: 1.5px solid rgba(200,240,200,0.45);
+            border-radius: 25px;
+            padding: 6px 16px;
+            font-size: 14px;
+            transition: all 0.25s ease;
+        }
+        #navLoginBtn:hover {
+            background: #4a7c4a;
+            border-color: #7cba7c;
+        }
+
+        /* ── Stylish Profile Button ── */
+        .nav-profile-btn {
+            background: linear-gradient(135deg, #5a9c5a, #2d4a2d);
+            border: 1.5px solid #7cba7c;
+            border-radius: 25px !important;
+            padding: 7px 18px !important;
+            font-weight: bold;
+            color: #c8f5c8 !important;
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(45,74,45,0.45);
+            transition: all 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+        .nav-profile-btn:hover {
+            background: linear-gradient(135deg, #4a8c4a, #1a3c1a) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(45,74,45,0.55);
+        }
+    </style>
+</head>
+<body>
+
+<div class="proof-container">
+    <h2>Upload Proof</h2>
+    <p id="taskNameDisplay">For task: Loading...</p>
+
+    <form id="proofForm">
+        <div class="form-group">
+            <label for="proofImage">Upload Picture (Proof)</label>
+            <input type="file" id="proofImage" accept="image/*" required>
+        </div>
+        <div class="form-group">
+            <label for="proofText">Brief Explanation</label>
+            <textarea id="proofText" placeholder="Explain how you saved the environment..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Proof</button>
+        <a href="actions.html" class="cancel-btn">Cancel</a>
+    </form>
+</div>
+
+<script src="proof.js"></script>
+
+<script>
+
+  (function(){
+    var stored = localStorage.getItem('ew_user');
+    var btn = document.getElementById('navLoginBtn');
+    if (stored && btn) {
+      var user = JSON.parse(stored);
+      btn.href = 'profile.html';
+      btn.innerHTML = '&#x1F464; ' + (user.name ? user.name.split(' ')[0] : 'Profile');
+      btn.classList.add('nav-profile-btn');
+      btn.id = 'navProfileBtn';
+    }
+  })();
+</script>
+
+</body>
+</html>

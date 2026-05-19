@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarthWise - Your Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #2d4a2d;
+            background: #e8f5e8;
+        }
+        /* ═══ NAVBAR LAYOUT ═══ */
+        nav {
+            background: #2d4a2d;
+            padding: 16px 32px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .nav-logo {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: beige;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-links {
+            flex: 0 0 auto;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-auth {
+            flex: 1;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+        }
+        nav a {
+            color: #e8f5e8;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+        nav a:hover { background: #4a7c4a; }
+
+
+        .main-wrap {
+            width: 1100px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            padding-top: 90px;
+        }
+
+        .overview-board {
+            background: #2d4a2d;
+            color: #e8f5e8;
+            border-radius: 15px;
+            padding: 48px 32px;
+            text-align: center;
+            margin-top: 16px;
+            margin-bottom: 24px;
+        }
+
+        .overview-board h2 {
+            font-size: 32px;
+            color: #e8f5e8;
+            margin-bottom: 8px;
+        }
+
+        .board-separator {
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #7cba7c;
+            margin: 8px auto 32px;
+            border-radius: 2px;
+        }
+
+        .overview-grid {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 28px;
+        }
+
+        .overview-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .overview-val {
+            font-size: 48px;
+            font-weight: bold;
+            color: #a8e6a8;
+            line-height: 1;
+        }
+
+        .overview-label {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .standing-msg {
+            font-size: 17px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 14px 24px;
+            display: inline-block;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 11px 28px;
+            background: #4a7c4a;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-family: Georgia, serif;
+        }
+
+        .action-btn:hover {
+            background: #3a663a;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #1a3c1a;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .separator {
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #4a7c4a;
+            margin: 8px auto 28px;
+            border-radius: 2px;
+        }
+
+        .goal-item {
+            margin-bottom: 22px;
+        }
+
+        .goal-labels {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .goal-track {
+            background: #e0f0e0;
+            border-radius: 6px;
+            height: 16px;
+        }
+
+        .goal-fill {
+            background: #4a7c4a;
+            border-radius: 6px;
+            height: 16px;
+        }
+
+        .ranking-grid {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        .ranking-grid th {
+            background: #2d4a2d;
+            color: #e8f5e8;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .ranking-grid td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0f0e0;
+            font-size: 15px;
+        }
+
+        .ranking-grid tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ranking-grid tr:nth-child(even) td {
+            background: #f5fbf5;
+        }
+
+        .ranking-grid tr.current-user td {
+            background: #d4f5d4;
+            font-weight: bold;
+        }
+
+        .footer-action {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        footer {
+            background: #2d4a2d;
+            color: #e8f5e8;
+            text-align: center;
+            padding: 28px;
+            margin-top: 48px;
+            font-size: 15px;
+        }
+
+        
+
+
+        /* ── Login / Auth Button ── */
+        #navLoginBtn {
+            border: 1.5px solid rgba(200,240,200,0.45);
+            border-radius: 25px;
+            padding: 6px 16px;
+            font-size: 14px;
+            transition: all 0.25s ease;
+        }
+        #navLoginBtn:hover {
+            background: #4a7c4a;
+            border-color: #7cba7c;
+        }
+
+        /* ── Stylish Profile Button ── */
+        .nav-profile-btn {
+            background: linear-gradient(135deg, #5a9c5a, #2d4a2d);
+            border: 1.5px solid #7cba7c;
+            border-radius: 25px !important;
+            padding: 7px 18px !important;
+            font-weight: bold;
+            color: #c8f5c8 !important;
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(45,74,45,0.45);
+            transition: all 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+        .nav-profile-btn:hover {
+            background: linear-gradient(135deg, #4a8c4a, #1a3c1a) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(45,74,45,0.55);
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="index.html" class="nav-logo">🌱 EarthWise</a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="actions.html">Daily Actions</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="ecoguide.html">Eco Guide</a></li>
+        <li><a href="premium.html">Premium</a></li>
+    </ul>
+    <ul class="nav-auth">
+        <li><a href="login.html" id="navLoginBtn">🔑 Login</a></li>
+    </ul>
+</nav>
+
+    <div class="main-wrap">
+
+        <div class="overview-board">
+            <h2>📊 Your Monthly Progress</h2>
+            <span class="board-separator"></span>
+            <div class="overview-grid">
+                <div class="overview-item">
+                    <span class="overview-val">14</span>
+                    <span class="overview-label">Trees Planted</span>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-val">420</span>
+                    <span class="overview-label">Total Points</span>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-val">#1</span>
+                    <span class="overview-label">Monthly Rank</span>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-val">14</span>
+                    <span class="overview-label">Day Streak 🔥</span>
+                </div>
+            </div>
+            <div class="standing-msg">
+                🥇 You are #1! Yuvraj Dixit — 14 trees. Keep leading! 🌟
+            </div>
+        </div>
+
+        <div class="content-area">
+            <h2>Monthly Goals</h2>
+            <span class="separator"></span>
+
+            <div class="goal-item">
+                <div class="goal-labels">
+                    <span>🌳 Trees Planted</span>
+                    <span>14 / 15</span>
+                </div>
+                <div class="goal-track">
+                    <div class="goal-fill" style="width: 87%;"></div>
+                </div>
+            </div>
+
+            <div class="goal-item">
+                <div class="goal-labels">
+                    <span>👜 Plastic-Free Days</span>
+                    <span>22 / 30</span>
+                </div>
+                <div class="goal-track">
+                    <div class="goal-fill" style="width: 73%;"></div>
+                </div>
+            </div>
+
+            <div class="goal-item">
+                <div class="goal-labels">
+                    <span>☕ Cup-Free Days</span>
+                    <span>18 / 30</span>
+                </div>
+                <div class="goal-track">
+                    <div class="goal-fill" style="width: 60%;"></div>
+                </div>
+            </div>
+
+            <div class="goal-item">
+                <div class="goal-labels">
+                    <span>🚴 Walk or Cycle Days</span>
+                    <span>12 / 20</span>
+                </div>
+                <div class="goal-track">
+                    <div class="goal-fill" style="width: 60%;"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="content-area">
+            <h2>Leaderboard</h2>
+            <span class="separator"></span>
+
+            <table class="ranking-grid">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Trees</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="current-user">
+                        <td>🥇 1</td>
+                        <td>Yuvraj Dixit(You)</td>
+                        <td>14</td>
+                        <td>420</td>
+                    </tr>
+                    <tr>
+                        <td>🥈 2</td>
+                        <td>Junaid Gandhi</td>
+                        <td>12</td>
+                        <td>360</td>
+                    </tr>
+                    <tr>
+                        <td>🥉 3</td>
+                        <td>Arish Verma</td>
+                        <td>09</td>
+                        <td>270</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Divyansh Sharma</td>
+                        <td>06</td>
+                        <td>180</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Nandan Kalra</td>
+                        <td>04</td>
+                        <td>120</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="footer-action">
+                <a href="actions.html" class="action-btn">🌿 Do Today's Actions</a>
+                <a href="index.html" class="action-btn">← Back to Home</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>EarthWise &copy; 2026 | One Earth. One Chance. Infinite Love. 🌍</p>
+    </footer>
+
+<script src="tracker.js"></script>
+
+<script>
+
+  (function(){
+    var stored = localStorage.getItem('ew_user');
+    var btn = document.getElementById('navLoginBtn');
+    if (stored && btn) {
+      var user = JSON.parse(stored);
+      btn.href = 'profile.html';
+      btn.innerHTML = '&#x1F464; ' + (user.name ? user.name.split(' ')[0] : 'Profile');
+      btn.classList.add('nav-profile-btn');
+      btn.id = 'navProfileBtn';
+    }
+  })();
+</script>
+
+</body>
+</html>

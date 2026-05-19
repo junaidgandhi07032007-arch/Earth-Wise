@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarthWise - Prime Membership</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #2d4a2d;
+            background: #e8f5e8;
+        }
+        /* ═══ NAVBAR LAYOUT ═══ */
+        nav {
+            background: #2d4a2d;
+            padding: 16px 32px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .nav-logo {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: beige;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-links {
+            flex: 0 0 auto;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-auth {
+            flex: 1;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+        }
+        nav a {
+            color: #e8f5e8;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+        nav a:hover { background: #4a7c4a; }
+
+
+.logo-text {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: beige;
+  font-family: Georgia, serif;
+  letter-spacing: 0.5px;
+}
+
+.wise-text {
+  color: beige;
+  font-weight: bold;
+}
+
+
+
+   
+        .container {
+            width: 1100px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            padding-top: 90px;
+        }
+
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 56px 32px;
+            background: #c8e6c8;
+            border-radius: 15px;
+            margin-top: 16px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #1a3c1a;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #3a5f3a;
+            width: 580px;
+            max-width: 100%;
+        }
+
+
+        .btn {
+            display: inline-block;
+            padding: 11px 28px;
+            background: #4a7c4a;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-family: Georgia, serif;
+        }
+
+        .btn:hover {
+            background: #3a663a;
+        }
+
+        .btn-dark {
+            background: #2d4a2d;
+        }
+
+        .btn-dark:hover {
+            background: #1a3c1a;
+        }
+
+        .section-box {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #1a3c1a;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .underline {
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #4a7c4a;
+            margin: 8px auto 28px;
+            border-radius: 2px;
+        }
+
+
+        .plans-row {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .plan-card {
+            flex: 1 1 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            background: #f5fbf5;
+            border: 2px solid #d4edda;
+            border-radius: 15px;
+            padding: 32px 28px;
+            text-align: center;
+        }
+
+        .plan-card.popular {
+            border-color: #2d4a2d;
+            background: #eaf5ea;
+        }
+
+        .popular-tag {
+            display: inline-block;
+            background: #2d4a2d;
+            color: #e8f5e8;
+            font-size: 13px;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .plan-card h3 {
+            font-size: 22px;
+            color: #1a3c1a;
+        }
+
+        .plan-price {
+            font-size: 38px;
+            font-weight: bold;
+            color: #2d4a2d;
+        }
+
+        .plan-price span {
+            font-size: 16px;
+            font-weight: normal;
+            color: #5a7a5a;
+        }
+
+        .plan-features {
+            list-style: none;
+            text-align: left;
+            width: 100%;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0f0e0;
+            font-size: 15px;
+            color: #3a5f3a;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li::before {
+            content: "✅ ";
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #d4edda;
+            padding: 18px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: bold;
+            font-size: 16px;
+            color: #1a3c1a;
+            margin-bottom: 6px;
+        }
+
+        .faq-a {
+            font-size: 15px;
+            color: #3a5f3a;
+        }
+
+     
+        .back-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+     
+        footer {
+            background: #2d4a2d;
+            color: #e8f5e8;
+            text-align: center;
+            padding: 28px;
+            margin-top: 48px;
+            font-size: 15px;
+        }
+
+        
+
+
+        /* ── Login / Auth Button ── */
+        #navLoginBtn {
+            border: 1.5px solid rgba(200,240,200,0.45);
+            border-radius: 25px;
+            padding: 6px 16px;
+            font-size: 14px;
+            transition: all 0.25s ease;
+        }
+        #navLoginBtn:hover {
+            background: #4a7c4a;
+            border-color: #7cba7c;
+        }
+
+        /* ── Stylish Profile Button ── */
+        .nav-profile-btn {
+            background: linear-gradient(135deg, #5a9c5a, #2d4a2d);
+            border: 1.5px solid #7cba7c;
+            border-radius: 25px !important;
+            padding: 7px 18px !important;
+            font-weight: bold;
+            color: #c8f5c8 !important;
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(45,74,45,0.45);
+            transition: all 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+        .nav-profile-btn:hover {
+            background: linear-gradient(135deg, #4a8c4a, #1a3c1a) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(45,74,45,0.55);
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="index.html" class="nav-logo">🌱 EarthWise</a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="actions.html">Daily Actions</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="ecoguide.html">Eco Guide</a></li>
+        <li><a href="premium.html">Premium</a></li>
+    </ul>
+    <ul class="nav-auth">
+        <li><a href="login.html" id="navLoginBtn">🔑 Login</a></li>
+    </ul>
+</nav>
+
+    <div class="container">
+
+        <section class="hero">
+            <h1>⭐ Prime Membership</h1>
+            <p>Multiply your impact. Unlock exclusive rewards and priority tree planting.</p>
+        </section>
+
+        <div class="section-box">
+            <h2>Choose Your Plan</h2>
+            <span class="underline"></span>
+
+            <div class="plans-row">
+
+                <div class="plan-card">
+                    <h3>🌱 Earth Starter</h3>
+                    <div class="plan-price">₹99 <span>/ month</span></div>
+                    <ul class="plan-features">
+                        <li>5x Daily Points</li>
+                        <li>INR 250-500 reedemable gift vouchers for online shopping websites / Month</li>
+                        <li>Priority Customer Support</li>
+                        <li>Custom Profile Badge</li>
+                    </ul>
+                    <a href="starterplan.html" class="btn">Join Starter</a>
+                </div>
+
+                <div class="plan-card popular">
+                    <div class="popular-tag">Most Popular</div>
+                    <h3>🌳 Earth Guardian</h3>
+                    <div class="plan-price">₹299 <span>/ month</span></div>
+                    <ul class="plan-features">
+                        <li>10x Daily Points</li>
+                        <li>INR 500-700 reedemable gift vouchers from companies in collaboration/ Month</li>
+                        <li>1 Tree Auto-Planted / Month</li>
+                        <li>Exclusive Leaderboard Access</li>
+                        <li>Personal Monthly Impact Report</li>
+                    </ul>
+                    <a href="guardian-plan.html" class="btn btn-dark">Join Guardian</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2>Common Questions</h2>
+            <span class="underline"></span>
+
+            <div class="faq-item">
+                <div class="faq-q">Can I cancel anytime?</div>
+                <div class="faq-a">Yes. You can cancel your membership at any time from your account settings. No questions asked.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">How are the Gift cards and vouchers redeemed?</div>
+                <div class="faq-a">Vouchers and Gift cards are sent to your registered email within 24 - 48 working hours.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Is the tree planting verified?</div>
+                <div class="faq-a">Yes. We work with certified NGO partners who send geo-tagged photos of every tree planted on your behalf.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Is there a free plan?</div>
+                <div class="faq-a">Absolutely. You can use EarthWise for free — earn base points and complete earn basic rewards without any subscription.</div>
+            </div>
+
+            <div class="back-row">
+                <a href="index.html" class="btn">← Back to Home</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>EarthWise &copy; 2026 | One Earth. One Chance. Infinite Love. 🌍</p>
+    </footer>
+
+<script src="premium.js"></script>
+
+<script>
+
+  (function(){
+    var stored = localStorage.getItem('ew_user');
+    var btn = document.getElementById('navLoginBtn');
+    if (stored && btn) {
+      var user = JSON.parse(stored);
+      btn.href = 'profile.html';
+      btn.innerHTML = '&#x1F464; ' + (user.name ? user.name.split(' ')[0] : 'Profile');
+      btn.classList.add('nav-profile-btn');
+      btn.id = 'navProfileBtn';
+    }
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarthWise - Your Profile</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Georgia, serif;
+            color: #2d4a2d;
+            background: #e8f5e8;
+            padding-top: 100px;
+        }
+        /* ═══ NAVBAR LAYOUT ═══ */
+        nav {
+            background: #2d4a2d;
+            padding: 16px 32px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+        .nav-logo {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: beige;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-links {
+            flex: 0 0 auto;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-auth {
+            flex: 1;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+        }
+        nav a {
+            color: #e8f5e8;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+        nav a:hover { background: #4a7c4a; }
+
+
+        .container {
+            width: 800px;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .profile-avatar {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+        .profile-card h1 { color: #1a3c1a; margin-bottom: 5px; }
+        .profile-card p { color: #5a7a5a; margin-bottom: 20px; }
+        .logout-btn {
+            background: #d9534f;
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .logout-btn:hover { background: #c9302c; }
+        
+        .section-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .section-box h2 {
+            font-size: 24px;
+            color: #1a3c1a;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #4a7c4a;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .task-list {
+            list-style: none;
+        }
+        .task-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0f0e0;
+            color: #3a5f3a;
+        }
+        .task-list li::before {
+            content: "✅ ";
+        }
+        
+        footer {
+            background: #2d4a2d;
+            color: #e8f5e8;
+            text-align: center;
+            padding: 28px;
+            margin-top: 40px;
+        }
+
+        /* ── Stylish Profile Button ── */
+        .nav-profile-btn {
+            background: linear-gradient(135deg, #5a9c5a, #2d4a2d);
+            border: 1.5px solid #7cba7c;
+            border-radius: 25px !important;
+            padding: 7px 18px !important;
+            font-weight: bold;
+            color: #c8f5c8 !important;
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(45,74,45,0.45);
+            transition: all 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+        .nav-profile-btn:hover {
+            background: linear-gradient(135deg, #4a8c4a, #1a3c1a) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(45,74,45,0.55);
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="index.html" class="nav-logo">🌱 EarthWise</a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="actions.html">Daily Actions</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="ecoguide.html">Eco Guide</a></li>
+        <li><a href="premium.html">Premium</a></li>
+    </ul>
+    <ul class="nav-auth">
+        <li><a href="profile.html" id="navProfileBtn" class="nav-profile-btn">👤 Profile</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="profile-card">
+        <div class="profile-avatar">👤</div>
+        <h1>Your Profile</h1>
+        <p>Earth Guardian Since 2026</p>
+        <button id="logoutBtn" class="logout-btn">Log Out</button>
+    </div>
+
+    <div class="section-box">
+        <h2>Your Statistics</h2>
+        <p id="statsText">You have earned <strong>420</strong> points and planted <strong>14</strong> trees!</p>
+    </div>
+
+    <div class="section-box">
+        <h2>Completed Actions</h2>
+        <ul class="task-list" id="completedTasksList">
+            <!-- Populated via JS -->
+        </ul>
+        <p id="noTasksMsg" style="display:none; color: #888;">You haven't completed any tasks yet.</p>
+    </div>
+</div>
+
+<footer>
+    <p>EarthWise &copy; 2026 | One Earth. One Chance. Infinite Love. 🌍</p>
+</footer>
+
+<script src="profile.js"></script>
+<script>
+  (function(){
+    var stored = localStorage.getItem('ew_user');
+    if (stored) {
+      var user = JSON.parse(stored);
+      if (user.name) {
+        document.querySelector('.profile-card h1').textContent = user.name;
+        var btn = document.getElementById('navProfileBtn');
+        if (btn) btn.innerHTML = '\uD83D\uDC64 ' + user.name.split(' ')[0];
+      }
+    }
+    var logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function(){
+        localStorage.removeItem('ew_user');
+        window.location.href = 'index.html';
+      });
+    }
+  })();
+</script>
+</body>
+</html>
